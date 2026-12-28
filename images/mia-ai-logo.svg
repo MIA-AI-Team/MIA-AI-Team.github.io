@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 182 80" fill="none" role="img" aria-label="MIA AI Team Logo">
+  <g fill="#E52521">
+    <path d="M14 14h56c5 0 8.5 2.5 11 7L98 50H84L71.5 27.5c-1-1.8-2.4-2.5-4.5-2.5H59L73 50H59L45 25H34.2L48 50H34L14 14z"/>
+    <path d="M85 14h14l5 9H90l-5-9zm7.8 14h14L119 50h-14L92.8 28z"/>
+    <path d="M106 14h34c5 0 8.5 2.5 11 7L168 50h-14l-4.5-8h-20l4.5 8h-14L106 14zm19.5 11 5.6 10h14.4l-5.6-10h-14.4z"/>
+  </g>
+  <text x="91" y="72" text-anchor="middle" font-family="'Space Grotesk', 'Inter', system-ui, sans-serif" font-size="16.5" font-weight="600" letter-spacing="0.14em" fill="#E52521">AI TEAM</text>
+</svg>
