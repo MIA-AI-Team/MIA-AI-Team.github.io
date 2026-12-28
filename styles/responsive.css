@@ -1,0 +1,72 @@
+/* ==========================================================================
+   MIA AI Team — Responsive Breakpoints (1024px / 768px / 375px)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .nav-links, .search-kbd-hint { display: none; }
+  .btn.mobile-menu-btn { display: inline-flex; }
+  .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+  .metrics-strip .metric-card:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .hero-lead { font-size: 1rem; }
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-inline: var(--space-4);
+  }
+
+  .section {
+    padding-block: var(--space-12);
+  }
+
+  .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+  .hero-copy { padding-block: 8px 0; }
+  .hero-title { font-size: clamp(2rem, 10.6vw, 4rem); margin-bottom: 18px; }
+  .hero-actions { margin-top: 20px; }
+  .hero-actions .btn { padding-inline: 14px; gap: 8px; }
+  .cloud { width: min(100%, 430px); margin-inline: auto; }
+  .metric-card { padding-inline: 12px; }
+  .metric-value { font-size: clamp(1.03rem,4.7vw,1.5rem); }
+  .metric-label { font-size: .78rem; }
+  .hero-copy .eyebrow { font-size: .65rem; }
+  .filter-pill { padding-inline: 10px; font-size: .79rem; }
+  .btn { white-space: normal; }
+  .project-card, .achievement-card { padding: 18px; }
+
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .modal-backdrop {
+    padding: var(--space-3);
+  }
+
+  .modal-panel {
+    padding: var(--space-5);
+  }
+}
+
+@media (max-width: 380px) {
+  #open-search-btn span { display: none; }
+  .hero-actions { flex-wrap: wrap; }
+  .hero-actions .btn { font-size: .84rem; }
+}

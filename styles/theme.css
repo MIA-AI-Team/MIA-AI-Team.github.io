@@ -1,0 +1,221 @@
+/* ==========================================================================
+   MIA AI Team — Design System Tokens
+   Editorial Research Lab Aesthetic · Dual-Theme WCAG AA Parity
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #fcfcfb;
+  --bg-2: #f5f5f3;
+  --bg-3: #e8e5df;
+  --card: #ffffff;
+  --card-hover: #fcfbfa;
+  --header-bg: rgba(252, 252, 251, 0.86);
+  --overlay: rgba(15, 17, 21, 0.56);
+
+  /* Ink */
+  --ink: #14161a;
+  --ink-2: #3d434f;
+  --muted: #5c6370;
+
+  /* Borders */
+  --border: #e2dfd9;
+  --border-strong: #cbc6bd;
+
+  /* Brand — M.I.A Crimson Red */
+  --brand: #cf1f1c;
+  --brand-hover: #b31916;
+  --brand-soft: rgba(207, 31, 28, 0.09);
+  --brand-border: rgba(207, 31, 28, 0.24);
+  --brand-ink: #ffffff;
+
+  /* Semantic Accents */
+  --ok: #15803d;
+  --ok-soft: rgba(21, 128, 61, 0.1);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.1);
+  --danger: #b91c1c;
+  --gold: #a16207;
+  --gold-soft: rgba(202, 138, 4, 0.12);
+  --bronze: #9a3412;
+  --bronze-soft: rgba(194, 65, 12, 0.11);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing Rhythm (4px / 8px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* Shadows (subtle, restrained) */
+  --shadow-sm: 0 1px 2px rgba(20, 22, 26, 0.05);
+  --shadow-md: 0 8px 24px rgba(20, 22, 26, 0.08);
+  --shadow-lg: 0 20px 48px rgba(20, 22, 26, 0.16);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 140ms;
+  --t-base: 180ms;
+
+  /* Layout */
+  --container: 1240px;
+  --header-h: 76px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #0c0e12;
+  --bg-2: #12151c;
+  --bg-3: #1b1f29;
+  --card: #151922;
+  --card-hover: #1a1f2b;
+  --header-bg: rgba(12, 14, 18, 0.86);
+  --overlay: rgba(5, 7, 10, 0.76);
+
+  /* Ink */
+  --ink: #f3f4f6;
+  --ink-2: #c5cbd6;
+  --muted: #939cad;
+
+  /* Borders */
+  --border: #252b38;
+  --border-strong: #374054;
+
+  /* Brand — M.I.A Crimson Red (dark-calibrated) */
+  --brand: #ff6965;
+  --brand-hover: #ff605d;
+  --brand-soft: rgba(240, 72, 69, 0.14);
+  --brand-border: rgba(240, 72, 69, 0.34);
+  --brand-ink: #120a0a;
+
+  /* Semantic Accents */
+  --ok: #4ade80;
+  --ok-soft: rgba(74, 222, 128, 0.12);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.12);
+  --danger: #f87171;
+  --gold: #facc15;
+  --gold-soft: rgba(250, 204, 21, 0.13);
+  --bronze: #fb923c;
+  --bronze-soft: rgba(251, 146, 60, 0.14);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+
+p {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+code, pre {
+  font-family: var(--font-mono);
+}
+
+/* Accessible Focus Rings */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-4);
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: var(--space-3);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
