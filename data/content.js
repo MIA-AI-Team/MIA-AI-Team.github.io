@@ -102,8 +102,38 @@ window.MIA_DATA = {
       ],
       problem:
         "Identify individual animals in the wild under open-set conditions where query images may belong to previously unseen individuals, across visually diverse species with severe pose, lighting, and background variations.",
-      architecture:
-        "Species-Specific Preprocessing (CLAHE / Red-Channel / Sobel Edges)\n  -> Global Embeddings (MiewID-MSv3 + SphereFace & ArcFace Fine-Tuning)\n  -> Local Keypoint Matching (WildFusion: ALIKED+LightGlue & DISK+LightGlue)\n  -> Calibrated Similarity Fusion + Optional k-Reciprocal Re-Ranking\n  -> Chinese Whispers Weighted Graph Clustering (k-Core + Mutual-kNN) -> Ensemble",
+      pipeline: [
+        {
+          en: ["Prepare the image","Adjust contrast and edges to make each species’ markings easier to see."],
+          ar: ["تجهيز الصورة","ضبط التباين والحواف لإبراز العلامات المميّزة لكل نوع."],
+          technical: "Species-Specific Preprocessing (CLAHE / Red-Channel / Sobel Edges)"
+        },
+        {
+          en: ["Compare overall appearance","Represent each animal with a vector that captures its visual features."],
+          ar: ["مقارنة المظهر العام","تمثيل كل حيوان بمتجه يصف سماته البصرية."],
+          technical: "Global Embeddings (MiewID-MSv3 + SphereFace & ArcFace Fine-Tuning)"
+        },
+        {
+          en: ["Match local markings","Check whether distinctive points line up across photographs."],
+          ar: ["مطابقة العلامات الموضعية","التحقق من تطابق النقاط المميّزة بين الصور."],
+          technical: "Local Keypoint Matching (WildFusion: ALIKED+LightGlue & DISK+LightGlue)"
+        },
+        {
+          en: ["Combine similarity scores","Balance whole-image and local matches, then optionally reorder the candidates."],
+          ar: ["دمج درجات التشابه","الموازنة بين مظهر الصورة والعلامات الموضعية مع إمكانية إعادة ترتيب المرشحين."],
+          technical: "Calibrated Similarity Fusion + Optional k-Reciprocal Re-Ranking"
+        },
+        {
+          en: ["Group photos by identity","Connect similar photos in a graph and cluster them by individual animal."],
+          ar: ["تجميع الصور حسب الهوية","ربط الصور المتشابهة في رسم بياني وتجميع صور كل حيوان على حدة."],
+          technical: "Chinese Whispers Weighted Graph Clustering (k-Core + Mutual-kNN)"
+        },
+        {
+          en: ["Combine predictions","Merge predictions from multiple runs into the final groups."],
+          ar: ["دمج التنبؤات","الجمع بين نتائج عدة تشغيلات لتكوين المجموعات النهائية."],
+          technical: "Ensemble"
+        }
+      ],
       highlights: [
         "Species-tailored preprocessing in OpenCV (lynx sharpening/CLAHE/bilateral, turtle red-channel/gamma, salamander Sobel edge/gamma).",
         "Calibrated multi-matcher fusion combining MiewID global descriptors with ALIKED+LightGlue and DISK+LightGlue local geometry.",
@@ -145,8 +175,38 @@ window.MIA_DATA = {
       ],
       problem:
         "Track tiny, fast-moving targets from UAV footage through occlusions, motion blur, and distractor backgrounds while adhering to strict real-time speed and edge compute constraints.",
-      architecture:
-        "Two-Template Input -> Fast-iTPN Layer-4 Backbone + TP-MoE + CENTER Head (ONNX-First)\n  -> Non-Intrusive Uncertainty Runtime Controller (uetrack/runtime/)\n  -> Visual + Geometric + Motion + Temporal Evidence Fusion\n  -> Short-Lived Anomaly Quarantine -> Confirmed Trajectory Commit / Noise Rejection",
+      pipeline: [
+        {
+          en: ["Set the reference","Start with two views of the target."],
+          ar: ["تحديد المرجع","البدء بصورتين مرجعيتين للهدف."],
+          technical: "Two-Template Input"
+        },
+        {
+          en: ["Locate the target","Estimate the target’s position in each video frame."],
+          ar: ["تحديد موقع الهدف","تقدير موقع الهدف في كل إطار من الفيديو."],
+          technical: "Fast-iTPN Layer-4 Backbone + TP-MoE + CENTER Head (ONNX-First)"
+        },
+        {
+          en: ["Check confidence","Flag uncertain predictions without modifying the tracker."],
+          ar: ["فحص الثقة","تمييز التنبؤات غير المؤكدة دون تعديل المتتبّع."],
+          technical: "Non-Intrusive Uncertainty Runtime Controller (uetrack/runtime/)"
+        },
+        {
+          en: ["Check the motion","Compare appearance, geometry and movement across frames."],
+          ar: ["مراجعة الحركة","مقارنة المظهر والشكل والحركة بين الإطارات."],
+          technical: "Visual + Geometric + Motion + Temporal Evidence Fusion"
+        },
+        {
+          en: ["Hold unusual detections","Wait briefly for more evidence when a location looks unlikely."],
+          ar: ["تعليق الرصد غير المعتاد","انتظار أدلة إضافية عند ظهور موقع غير متوقع."],
+          technical: "Short-Lived Anomaly Quarantine"
+        },
+        {
+          en: ["Update the path","Add confirmed positions to the trajectory and discard noise."],
+          ar: ["تحديث المسار","إضافة المواقع المؤكدة واستبعاد التشويش."],
+          technical: "Confirmed Trajectory Commit / Noise Rejection"
+        }
+      ],
       highlights: [
         "ONNX-first inference package with checkpoint-compatible PyTorch fallback for deterministic deployment.",
         "Non-intrusive uncertainty runtime controller that quarantines sudden anomalies until multi-frame evidence confirms a true trajectory shift.",
@@ -187,8 +247,43 @@ window.MIA_DATA = {
       contributors: ["Esraa Khaled", "Youssef Elghanam"],
       problem:
         "Segment delicate, elongated solar filaments as distinct instances in full-resolution 2048×2048 H-alpha solar observatory imagery (MAGFiLO 1.0 Kaggle 2026) with multi-annotator consensus.",
-      architecture:
-        "2048×2048 H-Alpha Image -> 1024px Crops + DINOv3 ConvNeXt-Base Encoder\n  -> Multiscale EdgeAttNet Decoder (Two 4-Head Edge-Guided Self-Attention Blocks, EMA 0.99)\n  -> FP16 8-Way D4 TTA -> Hysteresis Thresholding (Support 0.15 / Seed 0.90 / Min 150px)\n  -> 31-Feature CatBoost Regressor (4-Fold Temporal GroupKFold, 2-Day Embargo) -> COCO RLE",
+      pipeline: [
+        {
+          en: ["Read the solar image","Start with a full-resolution hydrogen-alpha observation."],
+          ar: ["قراءة الصورة الشمسية","البدء بصورة كاملة الدقة ملتقطة في نطاق هيدروجين ألفا."],
+          technical: "2048×2048 H-Alpha Image"
+        },
+        {
+          en: ["Extract features","Divide the image into smaller regions and encode their visual patterns."],
+          ar: ["استخراج السمات","تقسيم الصورة إلى مناطق أصغر وترميز أنماطها البصرية."],
+          technical: "1024px Crops + DINOv3 ConvNeXt-Base Encoder"
+        },
+        {
+          en: ["Trace filament edges","Combine features at several scales to identify narrow boundaries."],
+          ar: ["تحديد حواف الخيوط","دمج السمات بمقاييس مختلفة لتحديد الحواف الدقيقة."],
+          technical: "Multiscale EdgeAttNet Decoder (Two 4-Head Edge-Guided Self-Attention Blocks, EMA 0.99)"
+        },
+        {
+          en: ["Compare eight orientations","Combine predictions from rotations and reflections of each crop."],
+          ar: ["مقارنة ثمانية اتجاهات","دمج تنبؤات النسخ المدورة والمعكوسة لكل جزء."],
+          technical: "FP16 8-Way D4 TTA"
+        },
+        {
+          en: ["Build candidate masks","Grow regions from high-confidence pixels and remove small fragments."],
+          ar: ["بناء الأقنعة المرشحة","توسيع المناطق انطلاقًا من النقاط عالية الثقة وإزالة الأجزاء الصغيرة."],
+          technical: "Hysteresis Thresholding (Support 0.15 / Seed 0.90 / Min 150px)"
+        },
+        {
+          en: ["Filter candidates","Score each region using its measured features to remove false detections."],
+          ar: ["تصفية المناطق","تقييم خصائص كل منطقة لاستبعاد الاكتشافات الخاطئة."],
+          technical: "31-Feature CatBoost Regressor (4-Fold Temporal GroupKFold, 2-Day Embargo)"
+        },
+        {
+          en: ["Export the masks","Encode each remaining filament as a separate mask."],
+          ar: ["تصدير الأقنعة","ترميز كل خيط متبقٍ في قناع منفصل."],
+          technical: "COCO RLE"
+        }
+      ],
       highlights: [
         "Reproduced 0.4751 pooled multi-annotator Validation PQ on Kaggle (566 train / 141 validation split).",
         "Two 4-head edge-guided self-attention blocks preserve fine filament boundaries where standard decoders blur.",
@@ -229,8 +324,28 @@ window.MIA_DATA = {
       ],
       problem:
         "Universities need AI tutoring and grading assistance that respects academic integrity, supports native English and Arabic RTL workflows, and keeps professors in full control of grade release.",
-      architecture:
-        "Next.js 16 Frontend (EN/AR RTL + Markdown/KaTeX)\n  -> FastAPI + SQLAlchemy + Alembic + PostgreSQL (asyncpg)\n  -> In-Process AI Service (Rate-Limited Tutoring, Lab Guidance, Staff Grading Assist)\n  -> Public GitHub Repo Evidence Sync (Up to 100 Commits + Pinned Archive Snapshots)",
+      pipeline: [
+        {
+          en: ["Open the workspace","Display coursework, formatted text and equations in English or Arabic."],
+          ar: ["فتح مساحة الدراسة","عرض المهام والنصوص والمعادلات بالعربية أو الإنجليزية."],
+          technical: "Next.js 16 Frontend (EN/AR RTL + Markdown/KaTeX)"
+        },
+        {
+          en: ["Manage course data","Connect the interface to the database through the application API."],
+          ar: ["إدارة بيانات المقررات","ربط الواجهة بقاعدة البيانات عبر واجهة برمجة التطبيق."],
+          technical: "FastAPI + SQLAlchemy + Alembic + PostgreSQL (asyncpg)"
+        },
+        {
+          en: ["Provide guidance","Support tutoring, lab work and instructor review of assignments."],
+          ar: ["تقديم الإرشاد","مساعدة الطلاب في المعامل ودعم المدرّسين عند مراجعة المهام."],
+          technical: "In-Process AI Service (Rate-Limited Tutoring, Lab Guidance, Staff Grading Assist)"
+        },
+        {
+          en: ["Link submission evidence","Preserve a snapshot of the submitted code and its revision history."],
+          ar: ["ربط أدلة التسليم","حفظ نسخة محددة من الكود وسجل تعديلاته للمراجعة."],
+          technical: "Public GitHub Repo Evidence Sync (Up to 100 Commits + Pinned Archive Snapshots)"
+        }
+      ],
       highlights: [
         "Private task-linked EN/AR AI tutoring with shareable/revocable transcript snapshots and lab guidance mode.",
         "Student submissions up to 25 MiB (code parsed safely, never executed), versioned rubrics, and explicit professor grade release.",
@@ -272,8 +387,33 @@ window.MIA_DATA = {
       ],
       problem:
         "Heavy winter squalls in Alexandria rapidly overwhelm localized drainage zones; dispatchers must fuse live rainfall forecasts, infrastructure vulnerability, and Egyptian Arabic citizen reports with photos.",
-      architecture:
-        "Open-Meteo 3h Rainfall + Drainage Susceptibility (R = 0.55*S_r + 0.45*(100 - Q_i))\n  + Multimodal Citizen Reports (Egyptian Arabic / English + Photos)\n  -> Parallel LangGraph Specialist Agents (Weather/Risk, Citizen NLP, Vision)\n  -> Greedy Fleet Allocator (OSRM / Haversine) -> Deterministic Verification Gate\n  -> Streamlit Human-in-the-Loop Approve / Reject (HTTP 422 if unverified)",
+      pipeline: [
+        {
+          en: ["Gather local evidence","Combine rainfall and drainage estimates with residents’ messages and photos."],
+          ar: ["جمع البيانات المحلية","الجمع بين تقديرات الأمطار والصرف وبلاغات السكان وصورهم."],
+          technical: "Open-Meteo 3h Rainfall + Drainage Susceptibility (R = 0.55*S_r + 0.45*(100 - Q_i))\n  + Multimodal Citizen Reports (Egyptian Arabic / English + Photos)"
+        },
+        {
+          en: ["Analyze reports in parallel","Assess weather risk, interpret messages and inspect images at the same time."],
+          ar: ["تحليل البلاغات بالتوازي","تقييم مخاطر الطقس وفهم الرسائل وفحص الصور في الوقت نفسه."],
+          technical: "Parallel LangGraph Specialist Agents (Weather/Risk, Citizen NLP, Vision)"
+        },
+        {
+          en: ["Assign vehicles","Match the available fleet to areas using route distances or straight-line estimates."],
+          ar: ["توزيع المركبات","تخصيص المركبات للمناطق وفق مسافات الطرق أو المسافات المباشرة."],
+          technical: "Greedy Fleet Allocator (OSRM / Haversine)"
+        },
+        {
+          en: ["Verify the plan","Check the proposed assignments before passing them to an operator."],
+          ar: ["التحقق من الخطة","فحص التوزيع المقترح قبل عرضه على المسؤول."],
+          technical: "Deterministic Verification Gate"
+        },
+        {
+          en: ["Request approval","Let the operator approve or reject the proposed response."],
+          ar: ["طلب الموافقة","يتخذ المسؤول قرار الموافقة على الاستجابة المقترحة أو رفضها."],
+          technical: "Streamlit Human-in-the-Loop Approve / Reject (HTTP 422 if unverified)"
+        }
+      ],
       highlights: [
         "Fuses real-time 3-hour precipitation forecasts with micro-area drainage profiles across Smouha, Sporting, and Raml.",
         "Handles multimodal Egyptian Arabic/English citizen flood reports via JSON or multipart photo uploads with offline alias grounding.",

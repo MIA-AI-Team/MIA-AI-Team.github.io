@@ -65,6 +65,23 @@
       find();
     }
   });
+  const pipeline = $('.pipeline');
+  if (pipeline) {
+    const button = pipeline.querySelector('[data-expand]');
+    const stages = [...pipeline.querySelectorAll('details')];
+    const expanded = () => stages.every(stage => stage.open);
+    function syncLabel() {
+      button.textContent = expanded() ? button.dataset.collapse : button.dataset.expand;
+    }
+    stages.forEach(stage => stage.addEventListener('toggle', syncLabel));
+    button.onclick = () => {
+      const open = !expanded();
+      stages.forEach(stage => stage.open = open);
+      syncLabel();
+    };
+    syncLabel();
+    button.hidden = false;
+  }
   all('[data-filter]').forEach(btn => btn.onclick = () => {
     all('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b === btn));
     all('[data-category]').forEach(card => {
