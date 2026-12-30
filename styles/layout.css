@@ -37,7 +37,7 @@
   flex-shrink: 0;
 }
 
-.brand-mark { height: 44px; width: auto; }
+.brand-mark { width: 106px; height: auto; }
 
 .nav-links {
   display: flex;

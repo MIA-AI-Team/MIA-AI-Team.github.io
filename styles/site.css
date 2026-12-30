@@ -67,7 +67,7 @@ pre {background:var(--bg-2);border:1px solid var(--border);border-radius:10px;pa
 }
 @media(max-width:768px) {
   .header-inner,.header-actions {gap:4px}
-  .brand-mark {height:36px}
+  .brand-mark {width:82px}
   .intro {padding-block:36px 22px}
   .match {grid-template-columns:1fr 1fr}
   .demo .btn {white-space:normal}
@@ -103,3 +103,81 @@ pre {background:var(--bg-2);border:1px solid var(--border);border-radius:10px;pa
 [dir=rtl] .districts::after {content:"البحر المتوسط"}
 .districts button:hover {border-color:white}
 @media(max-width:540px) {.districts button {font-size:.76rem}}
+
+/* Project pipeline */
+.pipeline {
+  --node: 38px;
+  --gap: 20px;
+  max-width: 850px;
+  margin-block: 44px;
+}
+.pipeline-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.pipeline-heading h3 { font-size: 1.5rem; }
+.pipeline ol { margin: 0; padding: 0; list-style: none; }
+.pipeline li { position: relative; }
+.pipeline li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(var(--node) / 2);
+  top: calc(20px + var(--node));
+  bottom: -20px;
+  border-inline-start: 1px solid var(--border-strong);
+}
+.pipeline summary {
+  display: grid;
+  grid-template-columns: var(--node) 1fr 24px;
+  gap: var(--gap);
+  align-items: start;
+  cursor: pointer;
+  padding-block: 20px;
+  list-style: none;
+}
+.pipeline summary:focus-visible { outline: 2px solid var(--brand); outline-offset: -3px; border-radius: 8px; }
+.pipeline summary::-webkit-details-marker { display:none; }
+.stage-index {
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  color: var(--brand);
+  border: 1px solid var(--brand-border);
+  background: var(--brand-soft);
+  border-radius: 50%;
+  font: 600 .84rem var(--font-mono);
+}
+.pipeline summary strong { font: 700 1.12rem/1.4 var(--font-display); }
+.stage-text { display:block; color:var(--ink-2); margin-top:3px; font-size:.95rem; }
+.pipeline summary::after {
+  content: "";
+  height: 24px;
+  margin-top: 5px;
+  background: linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,
+              linear-gradient(currentColor,currentColor) center/2px 14px no-repeat;
+  color: var(--muted);
+}
+.pipeline details[open] summary::after { background-size:14px 2px,0 0; }
+.pipeline summary:hover strong,.pipeline details[open] summary strong { color:var(--brand); }
+.pipeline details[open] .stage-index { background:var(--brand);color:var(--brand-ink); }
+.stage-detail {
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--bg-2);
+  border-radius: 8px;
+  font: .85rem/1.65 var(--font-mono);
+  white-space: pre-line;
+}
+.pipeline details { padding-inline-start: calc(var(--node) + var(--gap)); }
+.pipeline summary { margin-inline-start: calc(-1 * (var(--node) + var(--gap))); }
+@media(max-width:600px) {
+  .pipeline { --node:32px; --gap:12px; }
+  .pipeline-heading h3 { font-size:1.17rem; }
+  .pipeline summary strong { font-size:1rem; }
+  .stage-detail { font-size:.78rem; padding:10px; }
+}

@@ -13,6 +13,9 @@ const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 const join = (items, fn) => items.map(fn).join('');
 const link = (href, text, cls='btn sm') => `<a class="${cls}" href="${esc(href)}">${text}</a>`;
 const publicURL = url => base + '/' + (url === 'index.html' ? '' : url);
+// The supplied 2800×1800 PNG has transparent margins. Frame the mark without resampling.
+const logo = fs.readFileSync('images/mia-red.png').toString('base64');
+write('mia-red.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="732 696 1336 408"><image width="2800" height="1800" href="data:image/png;base64,'+logo+'"/></svg>');
 const pages = [];
 const paper = 'Calibrated Similarity and Graph Clustering for Open-Set Animal Re-Identification';
 const authors = 'Mohamed Elbassat, Seifeldin Elkerdany, Mohamed Elbialy, Gamal Abouelhamd, Jana Ghoneim, Assem Elkady, Mohamed Elboraay, Nelly Semenova';
@@ -159,10 +162,28 @@ for (const ar of [false,true]) {
     [t('Research and sponsorship','البحث والرعاية'),t('Describe the problem, the resources you can offer and your proposed timeline.','وضّح المشكلة والموارد المتاحة والجدول الزمني المقترح.')]
   ];
   page('join',nav.join,contact,intro(nav.join,contact)+section('contact',t('Get in touch','تواصل معنا'),'<div class="grid-3">'+join(paths,([name,desc])=>`<article class="article-card"><h3>${name}</h3><p>${desc}</p>${link('mailto:'+org.email+'?subject='+encodeURIComponent(name),t('Write an email','اكتب رسالة')+' ↗','btn primary')}</article>`)+'</div><p class="address">'+link('mailto:'+org.email,org.email,'')+'</p>')+section('bootcamp',t('Past sessions','لقاءات سابقة'),photos(gallery),more('team'),true));
+  function pipeline(p) {
+    return `<section class="pipeline" aria-labelledby="pipeline-title">
+      <div class="pipeline-heading">
+        <h3 id="pipeline-title">${t('System pipeline','مراحل عمل النظام')}</h3>
+        <button class="btn sm" type="button" hidden data-expand="${t('Expand all','عرض الكل')}" data-collapse="${t('Collapse all','طيّ الكل')}"></button>
+      </div>
+      <ol>${join(p.pipeline,(step,i)=>{
+        const [name,description]=step[t('en','ar')];
+        return `<li><details>
+          <summary><span class="stage-index" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>
+          <span><strong>${esc(name)}</strong><span class="stage-text">${esc(description)}</span></span></summary>
+          <div class="stage-detail" lang="en" dir="ltr">${esc(step.technical)}</div>
+        </details></li>`;
+      })}</ol>
+    </section>`;
+  }
   for (const p of projects) {
     const [desc,...steps]=projectInfo(p);
     const details=`<div class="grid-3">${join(steps.slice(0,3),(s,i)=>`<article class="pillar-card"><div class="pillar-num">0${i+1}</div><h3>${t(['Input','Method','Result'],['المدخلات','الطريقة','النتيجة'])[i]}</h3><p>${s}</p></article>`)}</div>
-    ${ar?'<p class="address">التفاصيل الهندسية التالية بالإنجليزية.</p>':''}<div class="technical" lang="en" dir="ltr"><h3>Problem</h3><p>${esc(p.problem)}</p><h3>System pipeline</h3><pre>${esc(p.architecture)}</pre>
+    ${ar?'<p class="address">التفاصيل الهندسية التالية بالإنجليزية.</p>':''}<div class="technical" lang="en" dir="ltr"><h3>Problem</h3><p>${esc(p.problem)}</p></div>
+    ${pipeline(p)}
+    <div class="technical" lang="en" dir="ltr">
     <h3>Engineering notes</h3><ul>${join(p.highlights,h=>`<li>${esc(h)}</li>`)}</ul><div class="tag-row">${join(p.tech,x=>`<span class="tag">${esc(x)}</span>`)}</div></div>
     <h3>${t('Contributors','المساهمون')}</h3><p dir="ltr">${esc(p.contributors.join(' · '))}</p>
     <div class="actions">${more('team')} ${link(p.githubUrl,'GitHub ↗')} ${stats(p)} ${join(p.extraLinks||[],l=>link(l.url,esc(l.label)+' ↗'))}
