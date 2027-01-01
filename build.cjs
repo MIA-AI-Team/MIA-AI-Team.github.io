@@ -60,7 +60,7 @@ for (const ar of [false,true]) {
   const search = [];
   const searchFile = t('data/search.js','data/search-ar.js');
   const tagline = t('We’re the AI team at M.I.A Robotics. We build systems that identify wildlife, track objects from the air and map solar activity.','نحن فريق الذكاء الاصطناعي في M.I.A Robotics. نطوّر أنظمة للتعرّف على الحيوانات وتتبّع الأهداف من الجو ورصد النشاط الشمسي.');
-  const projectInfo = p => t([p.summary,...p.walkthrough,p.badge],arProjects[p.id]);
+  const projectInfo = p => t([p.summary,...p.walkthrough,p.badge],p.arabic || arProjects[p.id]);
   const names = a => t(a.title,a.id==='knowledge-distillation'?'تقطير المعرفة وتدريب النماذج الصغيرة':'من الكلمات إلى المتجهات');
   const summary = a => t(a.excerpt,a.id==='knowledge-distillation'?'كيف يتعلّم نموذج صغير من مخرجات نموذج أكبر؟':'كيف تعبّر الأرقام عن المعنى والسياق في اللغة؟');
   const section = (id,title,body,more='',band=false) => `<section class="section ${band?'band':''}" id="${id}"><div class="container">
@@ -106,7 +106,7 @@ for (const ar of [false,true]) {
       <h3>${link(file(p.id),p.shortName,'')}</h3><p class="project-tagline">${description}</p>
       <div class="steps" role="group" aria-label="${p.shortName}">${join(t(['Input','Method','Result'],['المدخلات','الطريقة','النتيجة']),(name,i)=>`<button data-step="${i}" aria-pressed="${!i}">${name}</button>`)}</div>
       <div aria-live="polite">${join(parts.slice(0,3),(s,i)=>`<p class="step-copy" ${i?'hidden':''}>${s}</p>`)}</div></div>
-      <div class="card-actions">${link(file(p.id),t('Explore demo','جرّب العرض'),'btn primary sm')}${link(p.githubUrl,'GitHub ↗') }
+      <div class="card-actions">${link(file(p.id),p.photos?t('View project','عرض المشروع'):t('Explore demo','جرّب العرض'),'btn primary sm')}${link(p.githubUrl,'GitHub ↗') }
       ${p.paperUrl?link(p.paperUrl,t('Paper','البحث')+' ↗'):''}</div></article>`;
   })}</div>`;
   const awards = `<div class="grid-2">${join(achievements,a=>{
@@ -162,6 +162,15 @@ for (const ar of [false,true]) {
     [t('Research and sponsorship','البحث والرعاية'),t('Describe the problem, the resources you can offer and your proposed timeline.','وضّح المشكلة والموارد المتاحة والجدول الزمني المقترح.')]
   ];
   page('join',nav.join,contact,intro(nav.join,contact)+section('contact',t('Get in touch','تواصل معنا'),'<div class="grid-3">'+join(paths,([name,desc])=>`<article class="article-card"><h3>${name}</h3><p>${desc}</p>${link('mailto:'+org.email+'?subject='+encodeURIComponent(name),t('Write an email','اكتب رسالة')+' ↗','btn primary')}</article>`)+'</div><p class="address">'+link('mailto:'+org.email,org.email,'')+'</p>')+section('bootcamp',t('Past sessions','لقاءات سابقة'),photos(gallery),more('team'),true));
+  function presentation(p) {
+    const photos = join(p.photos, ([key,en,arabic])=>{
+      const src = 'images/fawry-'+key+'.jpg';
+      const caption = esc(t(en,arabic));
+      return `<figure><a href="${src}"><img src="${src}" alt="${caption}" loading="lazy"></a><figcaption>${caption}</figcaption></figure>`;
+    });
+    return section('presentation',t('Presenting at Fawry','عرض المشروع في فوري'),
+      '<div class="event-gallery">'+photos+'</div>',link(p.githubUrl,'GitHub ↗'),true);
+  }
   function pipeline(p) {
     return `<section class="pipeline" aria-labelledby="pipeline-title">
       <div class="pipeline-heading">
@@ -189,7 +198,7 @@ for (const ar of [false,true]) {
     <div class="actions">${more('team')} ${link(p.githubUrl,'GitHub ↗')} ${stats(p)} ${join(p.extraLinks||[],l=>link(l.url,esc(l.label)+' ↗'))}
     ${p.instagramUrl?link(p.instagramUrl,'Instagram ↗'):''}${p.paperUrl?link(leaderboard,t('Leaderboard','الترتيب')+' ↗'):''}</div>`;
     const demo=`<p class="disclosure">${t('Interactive illustration using synthetic data. No model is running.','عرض توضيحي ببيانات اصطناعية دون تشغيل نموذج فعلي.')}</p><div class="demo" data-demo="${p.id}"></div>`;
-    page(p.id,p.shortName,desc,intro(p.shortName,desc,steps[3]+' · '+(p.paperUrl?'CVPR &amp; CLEF 2026':p.id==='edgeattnet'?'MAGFiLO 1.0':esc(p.metricValue)))+section('demo',t('Try the demo','جرّب العرض'),demo,link(p.githubUrl,'GitHub ↗'),true)+section('study',t('How it works','كيف يعمل النظام'),details,more('projects'))+(p.paperUrl?research:''),'projects','<script src="js/demos.js"></script>',false,p.name+' '+p.tech.join(' ')+' '+p.contributors.join(' '));
+    page(p.id,p.shortName,desc,intro(p.shortName,desc,steps[3]+' · '+(p.paperUrl?'CVPR &amp; CLEF 2026':p.id==='edgeattnet'?'MAGFiLO 1.0':esc(p.metricValue)))+(p.photos?presentation(p):section('demo',t('Try the demo','جرّب العرض'),demo,link(p.githubUrl,'GitHub ↗'),true))+section('study',t('How it works','كيف يعمل النظام'),details,more('projects'))+(p.paperUrl?research:''),'projects',p.photos?'':'<script src="js/demos.js"></script>',false,p.name+' '+p.tech.join(' ')+' '+p.contributors.join(' '));
   }
   for (const a of articles) {
     const full=window.MIA_ARTICLES[a.id];

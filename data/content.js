@@ -420,6 +420,192 @@ window.MIA_DATA = {
         "Parallel LangGraph specialist agents feed a deterministic verification gate that enforces operator approval before dispatch.",
         "Includes offline weather fallback, Gemini key-pool failover, demo squall scenarios, and live/offline pytest suites."
       ]
+    },
+    {
+      "id": "fawry",
+      "shortName": "Fawry Surveillance",
+      "name": "Fawry Surveillance Competition",
+      "repo": "Fawry-Surveillance-Competition",
+      "category": "competitions",
+      "badgeStyle": "brand",
+      "badge": "Competition entry",
+      "metricValue": "MIA AI 25",
+      "summary": "Matching faces across images and tracking pedestrians through video.",
+      "walkthrough": [
+        "The competition has two tasks, one using face images and one using video.",
+        "Separate models compare faces and follow pedestrians across frames.",
+        "The submission contains face matches and pedestrian trajectories."
+      ],
+      "arabic": [
+        "مطابقة الوجوه بين الصور وتتبع المشاة في الفيديو.",
+        "تضم المسابقة مهمتين، إحداهما لصور الوجوه والأخرى للفيديو.",
+        "تقارن نماذج منفصلة الوجوه وتتبع المشاة عبر الإطارات.",
+        "يشمل التسليم نتائج مطابقة الوجوه ومسارات المشاة.",
+        "مشاركة في المسابقة"
+      ],
+      "githubUrl": "https://github.com/MIA-AI-Team/Fawry-Surveillance-Competition",
+      "contributors": [
+        "MIA AI 25"
+      ],
+      "tech": [
+        "YOLOX",
+        "FastReID",
+        "Kaggle"
+      ],
+      "problem": "Match faces across different images and maintain consistent pedestrian tracks as people move through a scene.",
+      "highlights": [
+        "The team presented its approach to class imbalance and image preprocessing at Fawry.",
+        "The repository separates the face matching notebook from the pedestrian tracking training and inference resources."
+      ],
+      "pipeline": [
+        {
+          "en": [
+            "Prepare the inputs",
+            "Organize the face images and video frames for the two tasks."
+          ],
+          "ar": [
+            "تجهيز المدخلات",
+            "تنظيم صور الوجوه وإطارات الفيديو للمهمتين."
+          ],
+          "technical": "Cleaned and aligned face images · video frames"
+        },
+        {
+          "en": [
+            "Compare faces",
+            "Match images in the face re-identification task."
+          ],
+          "ar": [
+            "مقارنة الوجوه",
+            "مطابقة الصور في مهمة إعادة التعرّف على الوجوه."
+          ],
+          "technical": "Face re-identification notebook and model weights"
+        },
+        {
+          "en": [
+            "Track pedestrians",
+            "In the video task, connect detections across successive frames."
+          ],
+          "ar": [
+            "تتبّع المشاة",
+            "ربط المشاهدات في إطارات الفيديو المتتابعة."
+          ],
+          "technical": "YOLOX detection · FastReID appearance features"
+        }
+      ],
+      "photos": [
+        [
+          "presentation",
+          "The team presents the class distribution to the panel.",
+          "الفريق يعرض توزيع الفئات أمام اللجنة."
+        ],
+        [
+          "preprocessing",
+          "Team members explain how they prepared the images.",
+          "أعضاء الفريق يشرحون خطوات تجهيز الصور."
+        ],
+        [
+          "venue",
+          "The entrance to Fawry’s offices.",
+          "مدخل مقر فوري."
+        ]
+      ]
+    },
+    {
+      "id": "object-pose",
+      "shortName": "E2E Object Pose Estimator",
+      "name": "End-to-End Object Pose Estimator",
+      "repo": "E2E_Object_Pose_Estimator",
+      "category": "vision",
+      "badgeStyle": "brand",
+      "badge": "Repository fork",
+      "metricValue": "6D pose",
+      "summary": "Estimating where an object is in 3D and which way it faces.",
+      "walkthrough": [
+        "A camera image shows one or more objects.",
+        "The network separates objects, locates their centers and predicts their distance and orientation.",
+        "Each pose combines a 3D position with a 3D rotation."
+      ],
+      "arabic": [
+        "تقدير موقع الجسم واتجاهه في الفراغ ثلاثي الأبعاد.",
+        "تظهر في صورة الكاميرا أجسام يراد تحديد مواضعها.",
+        "تفصل الشبكة الأجسام وتحدد مراكزها وتقدّر المسافة والاتجاه.",
+        "تجمع كل وضعية بين الموقع والدوران في ثلاثة أبعاد.",
+        "نسخة متفرعة"
+      ],
+      "githubUrl": "https://github.com/MIA-AI-Team/E2E_Object_Pose_Estimator",
+      "contributors": [
+        "leob03 (upstream repository)"
+      ],
+      "tech": [
+        "PoseCNN",
+        "Instance segmentation",
+        "6D pose estimation"
+      ],
+      "extraLinks": [
+        {
+          "label": "Original repository",
+          "url": "https://github.com/leob03/E2E_Object_Pose_Estimator"
+        },
+        {
+          "label": "Recorded results",
+          "url": "https://github.com/MIA-AI-Team/E2E_Object_Pose_Estimator/blob/HEAD/gif/results.gif"
+        },
+        {
+          "label": "PoseCNN paper",
+          "url": "https://arxiv.org/abs/1711.00199"
+        }
+      ],
+      "problem": "A bounding box locates an object in an image. Robotics tasks also need its distance from the camera and its orientation in space.",
+      "highlights": [
+        "The MIA repository is a fork of leob03/E2E_Object_Pose_Estimator.",
+        "The PoseCNN-based architecture separates feature extraction from pose prediction."
+      ],
+      "pipeline": [
+        {
+          "en": [
+            "Extract visual features",
+            "Encode the image into feature maps."
+          ],
+          "ar": [
+            "استخراج السمات",
+            "تحويل الصورة إلى خرائط سمات بصرية."
+          ],
+          "technical": "Convolutional backbone"
+        },
+        {
+          "en": [
+            "Separate object instances",
+            "Identify the pixels belonging to each object."
+          ],
+          "ar": [
+            "فصل الأجسام",
+            "تحديد البكسلات التي تنتمي إلى كل جسم."
+          ],
+          "technical": "Semantic labeling and instance segmentation"
+        },
+        {
+          "en": [
+            "Estimate position",
+            "Combine the projected center with the predicted distance from the camera."
+          ],
+          "ar": [
+            "تقدير الموقع",
+            "دمج موضع المركز في الصورة مع المسافة المقدرة من الكاميرا."
+          ],
+          "technical": "3D translation (x, y, z)"
+        },
+        {
+          "en": [
+            "Estimate orientation",
+            "Combine rotation and position to describe the full pose."
+          ],
+          "ar": [
+            "تقدير الاتجاه",
+            "دمج الدوران والموقع لوصف الوضعية الكاملة."
+          ],
+          "technical": "3D rotation + 3D translation"
+        }
+      ]
     }
   ],
 
