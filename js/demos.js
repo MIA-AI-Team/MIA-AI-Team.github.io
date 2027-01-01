@@ -200,5 +200,36 @@
     districts.forEach((name,i)=>map.append(button(name,()=>{selected=i;update(+range.value);})));
     update(60);
   }
-  ({animalclef26:wildlife,uetrack:tracking,edgeattnet:solar,uniassist:tutor,'sarf-ai':flood})[root.dataset.demo]();
+  function pose() {
+    canvas.setAttribute('aria-label',t('A box viewed from a camera','صندوق كما تراه الكاميرا'));
+    root.append(canvas,controls,output);
+    const yaw=slider(t('Rotation','الدوران'),12,draw);
+    const distance=slider(t('Distance','المسافة'),40,draw);
+    function draw(){
+      const a=+yaw.value*PI/50, z=4+distance.value/20;
+      ctx.fillStyle='#111822';
+      ctx.fillRect(0,0,960,400);
+      ctx.strokeStyle='#273341';
+      for(let x=0;x<960;x+=40) for(let y=0;y<400;y+=40) ctx.strokeRect(x,y,40,40);
+      const points=Array.from({length:8},(_,i)=>{
+        const x=(i&1?1:-1), y=(i&2 ? .62 : -.62), d=(i&4 ? .72 : -.72);
+        const u=x*cos(a)+d*sin(a), v=d*cos(a)-x*sin(a);
+        const depth=z+v*cos(.38)-y*sin(.38);
+        return [480+410*u/depth,200+410*(y*cos(.38)+v*sin(.38))/depth,depth];
+      });
+      const faces=[[0,1,3,2],[4,5,7,6],[0,2,6,4],[1,3,7,5],[0,1,5,4],[2,3,7,6]];
+      const colors=['#e74441','#952524','#38719b','#529cd3','#edb15f','#b87d2d'];
+      faces.map((ids,i)=>({ids,color:colors[i],depth:ids.reduce((sum,j)=>sum+points[j][2],0)}))
+        .sort((a,b)=>b.depth-a.depth).forEach(({ids,color})=>{
+          ctx.beginPath();
+          for(const j of ids)ctx.lineTo(points[j][0],points[j][1]);
+          ctx.closePath();
+          ctx.fillStyle=color;ctx.fill();
+          ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();
+        });
+      output.textContent=t('Rotation','الدوران')+' '+Math.round(a*180/PI)+'° · '+t('Camera distance (relative units)','المسافة من الكاميرا بوحدات نسبية')+' '+z.toFixed(2);
+    }
+    draw();
+  }
+  ({'object-pose':pose,animalclef26:wildlife,uetrack:tracking,edgeattnet:solar,uniassist:tutor,'sarf-ai':flood})[root.dataset.demo]();
 })();

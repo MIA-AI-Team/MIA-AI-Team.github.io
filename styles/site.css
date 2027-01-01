@@ -181,3 +181,19 @@ pre {background:var(--bg-2);border:1px solid var(--border);border-radius:10px;pa
   .pipeline summary strong { font-size:1rem; }
   .stage-detail { font-size:.78rem; padding:10px; }
 }
+
+.event-gallery {
+  display:grid;
+  grid-template-columns:1fr 1fr .51fr;
+  gap:20px;
+  align-items:start;
+}
+.event-gallery figure {margin:0}
+.event-gallery a {display:block;border-radius:12px;overflow:hidden}
+.event-gallery img {width:100%;aspect-ratio:4/3;object-fit:cover}
+.event-gallery figure:last-child img {aspect-ratio: .68}
+.event-gallery figcaption {margin-top:10px;font-size:.93rem;color:var(--ink-2)}
+@media(max-width:768px) {
+  .event-gallery {grid-template-columns:1fr;gap:26px}
+  .event-gallery figure:last-child img {aspect-ratio:4/3;object-position:50% 44%}
+}
