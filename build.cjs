@@ -59,7 +59,7 @@ for (const ar of [false,true]) {
   };
   const search = [];
   const searchFile = t('data/search.js','data/search-ar.js');
-  const tagline = t('We’re the AI team at M.I.A Robotics. We build systems that identify wildlife, track objects from the air and map solar activity.','نحن فريق الذكاء الاصطناعي في M.I.A Robotics. نطوّر أنظمة للتعرّف على الحيوانات وتتبّع الأهداف من الجو ورصد النشاط الشمسي.');
+  const tagline = t('We’re a student-led AI team at M.I.A Robotics. We turn research into working systems, put our ideas to the test in competitions, and share what we learn through bootcamps and summer training.','نحن فريق ذكاء اصطناعي يقوده طلاب في M.I.A Robotics. نحوّل الأبحاث إلى أنظمة عملية، ونختبر أفكارنا في المسابقات، ونشارك ما نتعلّمه من خلال المعسكرات التدريبية والتدريب الصيفي.');
   const projectInfo = p => t([p.summary,...p.walkthrough,p.badge],p.arabic || arProjects[p.id]);
   const names = a => t(a.title,a.id==='knowledge-distillation'?'تقطير المعرفة وتدريب النماذج الصغيرة':'من الكلمات إلى المتجهات');
   const summary = a => t(a.excerpt,a.id==='knowledge-distillation'?'كيف يتعلّم نموذج صغير من مخرجات نموذج أكبر؟':'كيف تعبّر الأرقام عن المعنى والسياق في اللغة؟');
